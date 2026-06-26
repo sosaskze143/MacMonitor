@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MacMonitor</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;
+}
+
+body{
+    background:#0d1117;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:700px;
+    text-align:center;
+}
+
+.logo{
+    font-size:52px;
+    font-weight:700;
+    margin-bottom:12px;
+}
+
+.desc{
+    color:#8b949e;
+    margin-bottom:45px;
+    font-size:18px;
+}
+
+.download{
+    display:inline-block;
+    background:#238636;
+    color:white;
+    text-decoration:none;
+    padding:18px 60px;
+    font-size:22px;
+    border-radius:14px;
+    transition:.25s;
+}
+
+.download:hover{
+    background:#2ea043;
+}
+
+.version{
+    margin-top:35px;
+    font-size:20px;
+}
+
+.notes{
+    margin-top:12px;
+    color:#8b949e;
+    font-size:17px;
+}
+
+.footer{
+    margin-top:70px;
+    color:#6e7681;
+    font-size:15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">
+MacMonitor
+</div>
+
+<div class="desc">
+Real-time macOS System Monitor
+</div>
+
+<a id="downloadBtn"
+class="download"
+href="#">
+Loading...
+</a>
+
+<div class="version" id="version"></div>
+
+<div class="notes" id="notes"></div>
+
+<div class="footer">
+Powered by GitHub Releases
+</div>
+
+</div>
+
+<script>
+
+fetch("latest.json")
+.then(r=>r.json())
+.then(data=>{
+
+document.getElementById("downloadBtn").href=data.url;
+
+document.getElementById("downloadBtn").innerText="Download for macOS";
+
+document.getElementById("version").innerHTML=
+"Latest Version : <b>"+data.version+"</b>";
+
+document.getElementById("notes").innerText=data.name;
+
+})
+.catch(()=>{
+
+document.getElementById("downloadBtn").innerText="Unavailable";
+
+document.getElementById("version").innerText="Unable to load latest version.";
+
+});
+
+</script>
+
+</body>
+</html>
